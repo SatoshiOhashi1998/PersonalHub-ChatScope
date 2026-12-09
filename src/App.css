@@ -123,3 +123,37 @@ h1, h2, h3, p { margin-top: 0; }
 .chatscope-select__value-container::-webkit-scrollbar { display: none; }
 .chatscope-select__multi-value { flex: 0 0 auto; }
 .chatscope-select__input-container { flex: 0 0 auto; }
+
+
+/* ChatScope page navigation */
+.header-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.header-nav-button { padding: 8px 12px; border: 1px solid transparent; border-radius: 7px; color: #c5d1de; background: transparent; font-size: 13px; font-weight: 650; }
+.header-nav-button:hover, .header-nav-button.active { border-color: #496078; color: white; background: #263d57; }
+.header-caption { margin-left: 10px; }
+
+/* Collector controls */
+.collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.collection-card, .collection-status-panel { padding: 24px 26px; border: 1px solid #e2e8ef; border-radius: 12px; background: white; box-shadow: 0 5px 20px #1b35500a; }
+.collection-card h2 { margin: 0 0 10px; color: #20334a; font-size: 19px; }
+.collection-card > p:not(.eyebrow):not(.collection-note) { min-height: 44px; margin-bottom: 20px; color: #718094; font-size: 13px; line-height: 1.7; }
+.collection-run-button { width: 100%; }
+.collection-date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.collection-note { margin: 10px 0 0; color: #8b97a5; font-size: 11px; }
+.collection-status-panel { margin-top: 24px; }
+.collection-status { padding: 6px 11px; border-radius: 20px; background: #edf1f5; color: #657487; font-size: 12px; font-weight: 700; }
+.collection-status-running { background: #e7f4f6; color: #087f91; }
+.collection-status-succeeded { background: #eaf5ed; color: #34734a; }
+.collection-status-failed { background: #fff0f0; color: #a33d3d; }
+.collection-meta { margin: 0 0 14px; color: #718094; font-size: 12px; }
+.collection-meta strong { color: #34465b; }
+.collection-log { max-height: 420px; overflow: auto; padding: 15px 17px; border-radius: 8px; color: #d9e3ee; background: #14263d; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; line-height: 1.65; overflow-wrap: anywhere; }
+.collection-log-empty { color: #91a3b6; }
+@media (max-width: 680px) {
+  .site-header { gap: 10px; }
+  .header-nav { gap: 2px; }
+  .header-nav-button { padding: 7px 8px; font-size: 12px; }
+  .header-caption { display: none; }
+  .collection-grid { grid-template-columns: 1fr; }
+  .collection-card, .collection-status-panel { padding: 20px 16px; }
+  .collection-date-fields { grid-template-columns: 1fr; }
+}
