@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import './App.css'
 
 type Video = {
@@ -52,6 +52,8 @@ function App() {
   const [pagination, setPagination] = useState<Pagination | null>(null)
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const lastSearchCacheKey = useRef<string | null>(null)
+  const searchPaginationRef = useRef<Pagination | null>(null)
 
   useEffect(() => {
     const onPopState = () => setLocationKey((value) => value + 1)
@@ -71,6 +73,18 @@ function App() {
     if (!requestParams.has('period')) requestParams.set('period', '3months')
     if (!requestParams.has('page')) requestParams.set('page', '1')
     requestParams.set('per_page', isDetail ? '200' : '20')
+
+    // Returning from a detail page uses the already displayed search results.
+    // A changed query (including page number) still triggers a fresh request.
+    const searchCacheKey = requestParams.toString()
+    if (!isDetail && lastSearchCacheKey.current === searchCacheKey) {
+      setVideo(null)
+      setChats([])
+      setPagination(searchPaginationRef.current)
+      setErrorMessage('')
+      setLoading(false)
+      return () => controller.abort()
+    }
 
     const load = async () => {
       setLoading(true)
@@ -97,6 +111,8 @@ function App() {
           if (!response.ok) throw new Error(payload.error ?? '検索に失敗しました。')
           setVideos(payload.data.items)
           setPagination(payload.data.pagination)
+          searchPaginationRef.current = payload.data.pagination
+          lastSearchCacheKey.current = searchCacheKey
           setVideo(null)
           setChats([])
         }
