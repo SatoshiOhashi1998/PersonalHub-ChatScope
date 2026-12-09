@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import Select from 'react-select'
+import Select, { type MultiValue } from 'react-select'
 import './App.css'
 
 type Video = {
@@ -41,8 +41,8 @@ function App() {
   const [locationKey, setLocationKey] = useState(0)
   const [keyword, setKeyword] = useState(initialParams.get('q') ?? '')
   const [keywordMode, setKeywordMode] = useState(initialParams.get('keyword_mode') ?? 'and')
-  const [channel, setChannel] = useState(initialParams.get('channel') ?? '')
-  const [excludedChannel, setExcludedChannel] = useState(initialParams.get('exclude_channel') ?? '')
+  const [channel, setChannel] = useState<string[]>(initialParams.getAll('channel'))
+  const [excludedChannel, setExcludedChannel] = useState<string[]>(initialParams.getAll('exclude_channel'))
   const [channelOptions, setChannelOptions] = useState<{ value: string; label: string }[]>([])
   const [channelsLoading, setChannelsLoading] = useState(true)
   const [titleKeyword, setTitleKeyword] = useState(initialParams.get('title') ?? '')
@@ -157,8 +157,8 @@ function App() {
     const next = new URLSearchParams()
     if (keyword.trim()) next.set('q', keyword.trim())
     next.set('keyword_mode', keywordMode)
-    if (channel.trim()) next.set('channel', channel.trim())
-    if (excludedChannel.trim()) next.set('exclude_channel', excludedChannel.trim())
+    channel.forEach((value) => next.append('channel', value))
+    excludedChannel.forEach((value) => next.append('exclude_channel', value))
     if (titleKeyword.trim()) next.set('title', titleKeyword.trim())
     next.set('period', searchMode)
     next.set('sort', sortOrder)
@@ -293,15 +293,17 @@ function App() {
               <div className="field">
                 <span>チャンネル名</span>
                 <Select className="chatscope-select" classNamePrefix="chatscope-select" options={channelOptions}
-                  value={channelOptions.find((option) => option.value === channel) ?? (channel ? { value: channel, label: channel } : null)}
-                  onChange={(option) => setChannel(option?.value ?? '')} isClearable isSearchable isLoading={channelsLoading}
+                  value={channel.map((value) => channelOptions.find((option) => option.value === value) ?? { value, label: value })}
+                  onChange={(options: MultiValue<{ value: string; label: string }>) => setChannel(options.map((option) => option.value))}
+                  isMulti isClearable isSearchable isLoading={channelsLoading}
                   placeholder="チャンネル名を入力して検索..." noOptionsMessage={() => '該当するチャンネルがありません'} />
               </div>
               <div className="field">
                 <span>対象外チャンネル名</span>
                 <Select className="chatscope-select" classNamePrefix="chatscope-select" options={channelOptions}
-                  value={channelOptions.find((option) => option.value === excludedChannel) ?? (excludedChannel ? { value: excludedChannel, label: excludedChannel } : null)}
-                  onChange={(option) => setExcludedChannel(option?.value ?? '')} isClearable isSearchable isLoading={channelsLoading}
+                  value={excludedChannel.map((value) => channelOptions.find((option) => option.value === value) ?? { value, label: value })}
+                  onChange={(options: MultiValue<{ value: string; label: string }>) => setExcludedChannel(options.map((option) => option.value))}
+                  isMulti isClearable isSearchable isLoading={channelsLoading}
                   placeholder="除外するチャンネルを検索..." noOptionsMessage={() => '該当するチャンネルがありません'} />
               </div>
               <label className="field">
