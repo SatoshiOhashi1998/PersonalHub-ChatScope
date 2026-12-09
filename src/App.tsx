@@ -25,8 +25,15 @@ type Pagination = {
   total_pages: number
 }
 
-const apiUrl = (path: string, params: URLSearchParams) =>
-  `${path}?${params.toString()}`
+// ChatScope is served below /react/ChatScope/, but its API belongs to
+// the PersonalHub Flask server at the host's port 5000.
+const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:5000`
+
+const apiUrl = (path: string, params: URLSearchParams) => {
+  const url = new URL(path, API_BASE_URL)
+  url.search = params.toString()
+  return url.toString()
+}
 
 function App() {
   const initialParams = new URLSearchParams(window.location.search)
