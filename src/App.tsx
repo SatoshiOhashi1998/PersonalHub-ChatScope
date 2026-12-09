@@ -39,7 +39,6 @@ function App() {
   const [searchMode, setSearchMode] = useState(initialParams.get('period') ?? '3months')
   const [sortOrder, setSortOrder] = useState(initialParams.get('sort') ?? 'date_desc')
   const [minCount, setMinCount] = useState(initialParams.get('min_count') ?? '1')
-  const [page, setPage] = useState(Number(initialParams.get('page') ?? 1))
   const [videos, setVideos] = useState<Video[]>([])
   const [chats, setChats] = useState<Chat[]>([])
   const [video, setVideo] = useState<Video | null>(null)
@@ -133,7 +132,6 @@ function App() {
 
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setPage(1)
     navigate(buildSearchParams(1))
   }
 
@@ -156,7 +154,6 @@ function App() {
   const changePage = (nextPage: number) => {
     const next = new URLSearchParams(params)
     next.set('page', String(nextPage))
-    setPage(nextPage)
     navigate(next)
   }
 
