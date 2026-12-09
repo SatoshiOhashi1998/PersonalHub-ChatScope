@@ -115,3 +115,11 @@ h1, h2, h3, p { margin-top: 0; }
 .chatscope-select__option--is-selected { background: #078b9b !important; color: white !important; }
 .chatscope-select__indicator-separator { display: none; }
 .chatscope-select__clear-indicator, .chatscope-select__dropdown-indicator { padding: 8px !important; }
+
+
+/* Keep searchable multi-select controls aligned with the other 42px fields. */
+.chatscope-select__control { height: 42px !important; min-height: 42px !important; }
+.chatscope-select__value-container { flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.chatscope-select__value-container::-webkit-scrollbar { display: none; }
+.chatscope-select__multi-value { flex: 0 0 auto; }
+.chatscope-select__input-container { flex: 0 0 auto; }
