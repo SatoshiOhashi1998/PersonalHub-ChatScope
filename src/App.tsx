@@ -26,6 +26,16 @@ type Pagination = {
   total_pages: number
 }
 
+type CollectionStatus = {
+  status: 'idle' | 'running' | 'succeeded' | 'failed'
+  running: boolean
+  command: 'current' | 'historical' | null
+  started_at: string | null
+  finished_at: string | null
+  exit_code: number | null
+  log: string[]
+}
+
 // ChatScope is served below /react/ChatScope/, but its API belongs to
 // the PersonalHub Flask server at the host's port 5000.
 const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:5000`
@@ -55,6 +65,15 @@ function App() {
   const [pagination, setPagination] = useState<Pagination | null>(null)
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [collectionStatus, setCollectionStatus] = useState<CollectionStatus | null>(null)
+  const [collectionError, setCollectionError] = useState('')
+  const [collectionStarting, setCollectionStarting] = useState(false)
+  const [historicalStartDate, setHistoricalStartDate] = useState('2018-01-01')
+  const [historicalEndDate, setHistoricalEndDate] = useState(() => {
+    const today = new Date()
+    today.setDate(today.getDate() - 1)
+    return [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-')
+  })
   const lastSearchCacheKey = useRef<string | null>(null)
   const searchPaginationRef = useRef<Pagination | null>(null)
 
@@ -86,8 +105,11 @@ function App() {
   const params = useMemo(() => new URLSearchParams(window.location.search), [locationKey])
   const detailVideoId = params.get('video_id')
   const isDetail = params.get('view') === 'detail' && Boolean(detailVideoId)
+  const isCollection = params.get('view') === 'collection'
 
   useEffect(() => {
+    if (isCollection) return
+
     const controller = new AbortController()
     const requestParams = new URLSearchParams(params)
     requestParams.delete('view')
@@ -151,7 +173,33 @@ function App() {
     }
     void load()
     return () => controller.abort()
-  }, [params, locationKey, isDetail, detailVideoId])
+  }, [params, locationKey, isDetail, detailVideoId, isCollection])
+
+  useEffect(() => {
+    if (!isCollection) return
+
+    let active = true
+    const loadStatus = async () => {
+      try {
+        const response = await fetch(apiUrl('/api/chatscope/collection/status', new URLSearchParams()))
+        const payload = await response.json()
+        if (!response.ok) throw new Error(payload.error ?? '実行状態を取得できませんでした。')
+        if (active) {
+          setCollectionStatus(payload.data as CollectionStatus)
+          setCollectionError('')
+        }
+      } catch (error) {
+        if (active) setCollectionError(error instanceof Error ? error.message : '実行状態を取得できませんでした。')
+      }
+    }
+
+    void loadStatus()
+    const timer = window.setInterval(loadStatus, 2000)
+    return () => {
+      active = false
+      window.clearInterval(timer)
+    }
+  }, [isCollection])
 
   const buildSearchParams = (nextPage = 1) => {
     const next = new URLSearchParams()
@@ -173,6 +221,35 @@ function App() {
     window.history.pushState({}, '', next)
     setLocationKey((value) => value + 1)
     window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  const openCollectionPage = () => {
+    const next = new URLSearchParams(params)
+    next.delete('video_id')
+    next.set('view', 'collection')
+    navigate(next)
+  }
+
+  const startCollection = async (command: 'current' | 'historical') => {
+    if (collectionStarting || collectionStatus?.running) return
+    setCollectionStarting(true)
+    setCollectionError('')
+    try {
+      const response = await fetch(apiUrl('/api/chatscope/collection/start', new URLSearchParams()), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(command === 'current'
+          ? { command }
+          : { command, start_date: historicalStartDate, end_date: historicalEndDate }),
+      })
+      const payload = await response.json()
+      if (!response.ok) throw new Error(payload.error ?? 'Collectorを起動できませんでした。')
+      setCollectionStatus(payload.data as CollectionStatus)
+    } catch (error) {
+      setCollectionError(error instanceof Error ? error.message : 'Collectorを起動できませんでした。')
+    } finally {
+      setCollectionStarting(false)
+    }
   }
 
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
@@ -213,6 +290,10 @@ function App() {
     <div className="app-shell">
       <header className="site-header">
         <button className="brand" onClick={backToSearch} type="button">ChatScope</button>
+        <nav className="header-nav" aria-label="ページ">
+          <button className={!isCollection ? 'header-nav-button active' : 'header-nav-button'} onClick={backToSearch} type="button">検索</button>
+          <button className={isCollection ? 'header-nav-button active' : 'header-nav-button'} onClick={openCollectionPage} type="button">データ取得</button>
+        </nav>
         <span className="header-caption">YouTube Live Chat Search</span>
       </header>
 
@@ -267,6 +348,76 @@ function App() {
               </section>
             </>
           )}
+        </main>
+      ) : isCollection ? (
+        <main className="page-content collection-page">
+          <section className="intro">
+            <p className="eyebrow">COLLECTOR CONTROL</p>
+            <h1>データ取得</h1>
+            <p>youtube-live-chat-collectorを実行して、YouTube Live Chatのデータを取得します。</p>
+          </section>
+
+          <div className="collection-grid">
+            <section className="collection-card">
+              <p className="eyebrow">CURRENT</p>
+              <h2>最新データを取得</h2>
+              <p>登録済みの全チャンネルを対象に、最新動画の同期とライブチャットの取得を実行します。</p>
+              <button className="search-button collection-run-button" type="button"
+                disabled={Boolean(collectionStatus?.running) || collectionStarting}
+                onClick={() => void startCollection('current')}>
+                {collectionStarting ? '起動しています…' : 'Currentを実行'}
+              </button>
+            </section>
+
+            <section className="collection-card">
+              <p className="eyebrow">HISTORICAL</p>
+              <h2>過去データを取得</h2>
+              <p>登録済みの全チャンネルを対象に、指定期間の過去配信を調べてライブチャットを取得します。</p>
+              <div className="collection-date-fields">
+                <label className="field">
+                  <span>開始日</span>
+                  <input type="date" value={historicalStartDate} max={historicalEndDate}
+                    onChange={(event) => setHistoricalStartDate(event.target.value)} />
+                </label>
+                <label className="field">
+                  <span>終了日</span>
+                  <input type="date" value={historicalEndDate} min={historicalStartDate}
+                    onChange={(event) => setHistoricalEndDate(event.target.value)} />
+                </label>
+              </div>
+              <button className="search-button collection-run-button" type="button"
+                disabled={Boolean(collectionStatus?.running) || collectionStarting || !historicalStartDate || !historicalEndDate || historicalStartDate > historicalEndDate}
+                onClick={() => void startCollection('historical')}>
+                {collectionStarting ? '起動しています…' : 'Historicalを実行'}
+              </button>
+              <p className="collection-note">初期期間は main.py の既定値（2018-01-01〜昨日）に合わせています。</p>
+            </section>
+          </div>
+
+          <section className="collection-status-panel">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">EXECUTION STATUS</p>
+                <h2>実行状況</h2>
+              </div>
+              <span className={`collection-status collection-status-${collectionStatus?.status ?? 'idle'}`}>
+                {collectionStatus?.status === 'running' ? '実行中' :
+                  collectionStatus?.status === 'succeeded' ? '完了' :
+                  collectionStatus?.status === 'failed' ? '失敗' : '待機中'}
+              </span>
+            </div>
+            {collectionStatus?.command && <p className="collection-meta">
+              実行コマンド: <strong>python main.py {collectionStatus.command}</strong>
+              {collectionStatus.started_at ? <span> · 開始: {new Date(collectionStatus.started_at).toLocaleString()}</span> : null}
+              {collectionStatus.exit_code !== null ? <span> · 終了コード: {collectionStatus.exit_code}</span> : null}
+            </p>}
+            {collectionError && <div className="error-state">{collectionError}</div>}
+            <div className="collection-log">
+              {collectionStatus?.log.length
+                ? collectionStatus.log.map((line, index) => <div key={index}>{line || ' '}</div>)
+                : <span className="collection-log-empty">実行ログはまだありません。</span>}
+            </div>
+          </section>
         </main>
       ) : (
         <main className="page-content">
