@@ -2,73 +2,50 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import './App.css'
 
 type Video = {
-  videoId: string
+  video_id: string
   title: string
   channel: string
-  date: string
-  thumbnail: string
-  matchedCount: number
+  date: string | null
+  thumbnail_url: string
+  matched_count: number
 }
 
 type Chat = {
   id: number
-  time: string
-  message: string
-  author: string
+  timestamp: string
+  comment: string
+  author_name: string
+  date: string | null
 }
 
-const sampleVideos: Video[] = [
-  {
-    videoId: 'sample_live_001',
-    title: '【雑談】最近の出来事を振り返る！',
-    channel: 'サンプルチャンネル',
-    date: '2026/12/08 21:03',
-    thumbnail: 'https://i.ytimg.com/vi/ScMzIvxBSi4/hqdefault.jpg',
-    matchedCount: 128,
-  },
-  {
-    videoId: 'sample_live_002',
-    title: '【ゲーム配信】初見でチャレンジ！',
-    channel: 'テスト配信チャンネル',
-    date: '2026/12/07 20:03',
-    thumbnail: 'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg',
-    matchedCount: 42,
-  },
-  {
-    videoId: 'sample_live_003',
-    title: '【歌枠】リクエスト歓迎',
-    channel: 'サンプルチャンネル',
-    date: '2026/12/06 19:30',
-    thumbnail: 'https://i.ytimg.com/vi/5qap5aO4i9A/hqdefault.jpg',
-    matchedCount: 17,
-  },
-]
+type Pagination = {
+  page: number
+  per_page: number
+  total: number
+  total_pages: number
+}
 
-const sampleChats: Chat[] = [
-  { id: 1, time: '00:01:23', message: 'これは面白い！', author: 'viewer_01' },
-  { id: 2, time: '00:02:45', message: 'ここ好き', author: 'viewer_02' },
-  { id: 3, time: '00:03:12', message: 'なるほど、そういうことか', author: 'viewer_03' },
-  { id: 4, time: '00:05:08', message: 'ｗｗｗｗｗ', author: 'viewer_04' },
-  { id: 5, time: '00:08:41', message: 'この展開は予想してなかった', author: 'viewer_05' },
-  { id: 6, time: '00:12:06', message: 'ナイス！', author: 'viewer_06' },
-  { id: 7, time: '00:15:32', message: 'たしかにその方法がよさそう', author: 'viewer_07' },
-  { id: 8, time: '00:18:19', message: '続きが気になる', author: 'viewer_08' },
-]
-
-const mediaPlayerUrl = (videoId: string) =>
-  `http://localhost:5000/react/MediaPlayer/watch?v=${encodeURIComponent(videoId)}&type=youtube`
+const apiUrl = (path: string, params: URLSearchParams) =>
+  `${path}?${params.toString()}`
 
 function App() {
+  const initialParams = new URLSearchParams(window.location.search)
   const [locationKey, setLocationKey] = useState(0)
-  const [keyword, setKeyword] = useState('')
-  const [channel, setChannel] = useState('')
-  const [excludedChannel, setExcludedChannel] = useState('')
-  const [titleKeyword, setTitleKeyword] = useState('')
-  const [searchMode, setSearchMode] = useState('直近三カ月')
-  const [sortOrder, setSortOrder] = useState('配信日降順')
-  const [minCount, setMinCount] = useState('1')
-  const [page, setPage] = useState(1)
-  const [searched, setSearched] = useState(false)
+  const [keyword, setKeyword] = useState(initialParams.get('q') ?? '')
+  const [keywordMode, setKeywordMode] = useState(initialParams.get('keyword_mode') ?? 'and')
+  const [channel, setChannel] = useState(initialParams.get('channel') ?? '')
+  const [excludedChannel, setExcludedChannel] = useState(initialParams.get('exclude_channel') ?? '')
+  const [titleKeyword, setTitleKeyword] = useState(initialParams.get('title') ?? '')
+  const [searchMode, setSearchMode] = useState(initialParams.get('period') ?? '3months')
+  const [sortOrder, setSortOrder] = useState(initialParams.get('sort') ?? 'date_desc')
+  const [minCount, setMinCount] = useState(initialParams.get('min_count') ?? '1')
+  const [page, setPage] = useState(Number(initialParams.get('page') ?? 1))
+  const [videos, setVideos] = useState<Video[]>([])
+  const [chats, setChats] = useState<Chat[]>([])
+  const [video, setVideo] = useState<Video | null>(null)
+  const [pagination, setPagination] = useState<Pagination | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
   useEffect(() => {
     const onPopState = () => setLocationKey((value) => value + 1)
@@ -76,52 +53,119 @@ function App() {
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
-  const params = new URLSearchParams(window.location.search)
+  const params = useMemo(() => new URLSearchParams(window.location.search), [locationKey])
   const detailVideoId = params.get('video_id')
   const isDetail = params.get('view') === 'detail' && Boolean(detailVideoId)
-  const selectedVideo = sampleVideos.find((video) => video.videoId === detailVideoId) ?? sampleVideos[0]
 
-  const visibleVideos = useMemo(() => {
-    let videos = [...sampleVideos]
-    const q = keyword.trim().toLocaleLowerCase()
-    const title = titleKeyword.trim().toLocaleLowerCase()
-    if (q) videos = videos.filter((video) => video.title.toLocaleLowerCase().includes(q) || video.channel.toLocaleLowerCase().includes(q))
-    if (title) videos = videos.filter((video) => video.title.toLocaleLowerCase().includes(title))
-    if (channel.trim()) videos = videos.filter((video) => video.channel.includes(channel.trim()))
-    if (excludedChannel.trim()) videos = videos.filter((video) => !video.channel.includes(excludedChannel.trim()))
-    const minimum = Number(minCount)
-    if (Number.isFinite(minimum)) videos = videos.filter((video) => video.matchedCount >= minimum)
-    if (sortOrder === '配信日昇順') videos.reverse()
-    if (sortOrder === 'コメント数降順') videos.sort((a, b) => b.matchedCount - a.matchedCount)
-    return videos
-  }, [keyword, titleKeyword, channel, excludedChannel, minCount, sortOrder])
+  useEffect(() => {
+    const controller = new AbortController()
+    const requestParams = new URLSearchParams(params)
+    requestParams.delete('view')
+    requestParams.delete('video_id')
+    if (!requestParams.has('period')) requestParams.set('period', '3months')
+    if (!requestParams.has('page')) requestParams.set('page', '1')
+    requestParams.set('per_page', isDetail ? '200' : '20')
 
-  const openDetail = (videoId: string) => {
+    const load = async () => {
+      setLoading(true)
+      setErrorMessage('')
+      try {
+        if (isDetail && detailVideoId) {
+          const response = await fetch(
+            apiUrl(`/api/chatscope/videos/${encodeURIComponent(detailVideoId)}/comments`, requestParams),
+            { signal: controller.signal },
+          )
+          const payload = await response.json()
+          if (!response.ok) throw new Error(payload.error ?? 'コメントを取得できませんでした。')
+          setVideo({
+            ...payload.data.video,
+            matched_count: payload.data.pagination.total,
+          })
+          setChats(payload.data.items)
+          setPagination(payload.data.pagination)
+        } else {
+          const response = await fetch(apiUrl('/api/chatscope/search', requestParams), {
+            signal: controller.signal,
+          })
+          const payload = await response.json()
+          if (!response.ok) throw new Error(payload.error ?? '検索に失敗しました。')
+          setVideos(payload.data.items)
+          setPagination(payload.data.pagination)
+          setVideo(null)
+          setChats([])
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        setErrorMessage(error instanceof Error ? error.message : 'データの取得に失敗しました。')
+        setVideos([])
+        setChats([])
+        setVideo(null)
+        setPagination(null)
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
+    }
+    void load()
+    return () => controller.abort()
+  }, [params, locationKey, isDetail, detailVideoId])
+
+  const buildSearchParams = (nextPage = 1) => {
+    const next = new URLSearchParams()
+    if (keyword.trim()) next.set('q', keyword.trim())
+    next.set('keyword_mode', keywordMode)
+    if (channel.trim()) next.set('channel', channel.trim())
+    if (excludedChannel.trim()) next.set('exclude_channel', excludedChannel.trim())
+    if (titleKeyword.trim()) next.set('title', titleKeyword.trim())
+    next.set('period', searchMode)
+    next.set('sort', sortOrder)
+    next.set('min_count', minCount || '0')
+    next.set('page', String(nextPage))
+    return next
+  }
+
+  const navigate = (nextParams: URLSearchParams) => {
     const next = new URL(window.location.href)
-    next.searchParams.set('view', 'detail')
-    next.searchParams.set('video_id', videoId)
+    next.search = nextParams.toString()
     window.history.pushState({}, '', next)
     setLocationKey((value) => value + 1)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
-  const backToSearch = () => {
-    const next = new URL(window.location.href)
-    next.searchParams.delete('view')
-    next.searchParams.delete('video_id')
-    window.history.pushState({}, '', next)
-    setLocationKey((value) => value + 1)
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }
-
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setPage(1)
-    setSearched(true)
+    navigate(buildSearchParams(1))
   }
 
-  // locationKey intentionally triggers a render after browser history navigation.
-  void locationKey
+  const openDetail = (videoId: string) => {
+    const next = new URLSearchParams(params)
+    next.set('view', 'detail')
+    next.set('video_id', videoId)
+    next.set('page', '1')
+    navigate(next)
+  }
+
+  const backToSearch = () => {
+    const next = new URLSearchParams(params)
+    next.delete('view')
+    next.delete('video_id')
+    next.set('page', '1')
+    navigate(next)
+  }
+
+  const changePage = (nextPage: number) => {
+    const next = new URLSearchParams(params)
+    next.set('page', String(nextPage))
+    setPage(nextPage)
+    navigate(next)
+  }
+
+  const mediaPlayerUrl = video?.video_id
+    ? `http://localhost:5000/react/MediaPlayer/watch?v=${encodeURIComponent(video.video_id)}&type=youtube`
+    : ''
+  const youtubeUrl = video?.video_id
+    ? `https://www.youtube.com/watch?v=${encodeURIComponent(video.video_id)}`
+    : ''
 
   return (
     <div className="app-shell">
@@ -133,43 +177,54 @@ function App() {
       {isDetail ? (
         <main className="page-content detail-page">
           <button className="back-link" onClick={backToSearch} type="button">← 検索結果に戻る</button>
-          <section className="video-heading">
-            <img className="detail-thumbnail" src={selectedVideo.thumbnail} alt="" />
-            <div className="video-heading-info">
-              <p className="eyebrow">配信詳細</p>
-              <h1>{selectedVideo.title}</h1>
-              <p className="muted">{selectedVideo.channel} <span className="dot">·</span> {selectedVideo.date}</p>
-              <p className="match-total">検索ヒット <strong>{selectedVideo.matchedCount.toLocaleString()}</strong> 件</p>
-              <div className="video-actions">
-                <a className="action-button youtube-button" href={`https://www.youtube.com/watch?v=${encodeURIComponent(selectedVideo.videoId)}`} target="_blank" rel="noreferrer">
-                  <span className="youtube-mark">▶</span> YouTubeで開く <span aria-hidden="true">↗</span>
-                </a>
-                <a className="action-button player-button" href={mediaPlayerUrl(selectedVideo.videoId)} target="_blank" rel="noreferrer">
-                  <span aria-hidden="true">▣</span> MediaPlayerで開く <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </section>
+          {loading && !video ? <div className="loading-state">動画情報を読み込んでいます…</div> : null}
+          {errorMessage ? <div className="error-state">{errorMessage}</div> : null}
+          {video && (
+            <>
+              <section className="video-heading">
+                <img className="detail-thumbnail" src={video.thumbnail_url} alt="" />
+                <div className="video-heading-info">
+                  <p className="eyebrow">配信詳細</p>
+                  <h1>{video.title}</h1>
+                  <p className="muted">{video.channel} <span className="dot">·</span> {video.date ?? '配信日不明'}</p>
+                  <p className="match-total">検索ヒット <strong>{video.matched_count.toLocaleString()}</strong> 件</p>
+                  <div className="video-actions">
+                    <a className="action-button youtube-button" href={youtubeUrl} target="_blank" rel="noreferrer">
+                      <span className="youtube-mark">▶</span> YouTubeで開く <span aria-hidden="true">↗</span>
+                    </a>
+                    <a className="action-button player-button" href={mediaPlayerUrl} target="_blank" rel="noreferrer">
+                      <span aria-hidden="true">▣</span> MediaPlayerで開く <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </section>
 
-          <section className="chat-section">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">MATCHED CHAT</p>
-                <h2>ヒットしたコメント</h2>
-              </div>
-              <span className="result-count">{sampleChats.length} 件を表示（サンプル）</span>
-            </div>
-            <div className="chat-list">
-              {sampleChats.map((chat) => (
-                <article className="chat-row" key={chat.id}>
-                  <time className="chat-time">{chat.time}</time>
-                  <p className="chat-message">{chat.message}</p>
-                  <span className="chat-author">{chat.author}</span>
-                </article>
-              ))}
-            </div>
-            <p className="data-notice">現在は画面確認用のサンプルデータを表示しています。実際のチャットデータはAPI連携後に表示します。</p>
-          </section>
+              <section className="chat-section">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">MATCHED CHAT</p>
+                    <h2>ヒットしたコメント</h2>
+                  </div>
+                  <span className="result-count">{pagination?.total.toLocaleString() ?? 0} 件</span>
+                </div>
+                <div className="chat-list">
+                  {chats.map((chat) => (
+                    <article className="chat-row" key={chat.id}>
+                      <time className="chat-time">{chat.timestamp}</time>
+                      <p className="chat-message">{chat.comment}</p>
+                      <span className="chat-author">{chat.author_name}</span>
+                    </article>
+                  ))}
+                  {!loading && chats.length === 0 && <div className="empty-state">条件に一致するコメントはありません。</div>}
+                </div>
+                <div className="pagination">
+                  <button type="button" disabled={!pagination || pagination.page <= 1 || loading} onClick={() => changePage((pagination?.page ?? 1) - 1)}>前へ</button>
+                  <span>{pagination?.page ?? 1} / {pagination?.total_pages ?? 1}</span>
+                  <button type="button" disabled={!pagination || pagination.page >= pagination.total_pages || loading} onClick={() => changePage((pagination?.page ?? 1) + 1)}>次へ</button>
+                </div>
+              </section>
+            </>
+          )}
         </main>
       ) : (
         <main className="page-content">
@@ -184,11 +239,18 @@ function App() {
             <div className="search-grid">
               <label className="field field-wide">
                 <span>キーワード</span>
-                <input value={keyword} onChange={(event) => setKeyword(event.target.value)} placeholder="コメント本文・チャンネル名を検索" />
+                <input value={keyword} onChange={(event) => setKeyword(event.target.value)} placeholder="コメント本文のキーワード（スペース区切り）" />
+              </label>
+              <label className="field">
+                <span>キーワード検索モード</span>
+                <select value={keywordMode} onChange={(event) => setKeywordMode(event.target.value)}>
+                  <option value="and">AND検索</option>
+                  <option value="or">OR検索</option>
+                </select>
               </label>
               <label className="field">
                 <span>チャンネル名</span>
-                <input value={channel} onChange={(event) => setChannel(event.target.value)} placeholder="チャンネル名" />
+                <input value={channel} onChange={(event) => setChannel(event.target.value)} placeholder="チャンネル名の一部" />
               </label>
               <label className="field">
                 <span>対象外チャンネル名</span>
@@ -197,18 +259,18 @@ function App() {
               <label className="field">
                 <span>検索期間</span>
                 <select value={searchMode} onChange={(event) => setSearchMode(event.target.value)}>
-                  <option>直近三カ月</option>
-                  <option>直近一カ月</option>
-                  <option>直近一年</option>
-                  <option>全期間</option>
+                  <option value="3months">直近三カ月</option>
+                  <option value="1month">直近一カ月</option>
+                  <option value="1year">直近一年</option>
+                  <option value="all">全期間</option>
                 </select>
               </label>
               <label className="field">
                 <span>並び順</span>
                 <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
-                  <option>配信日降順</option>
-                  <option>配信日昇順</option>
-                  <option>コメント数降順</option>
+                  <option value="date_desc">配信日降順</option>
+                  <option value="date_asc">配信日昇順</option>
+                  <option value="count_desc">ヒットコメント数降順</option>
                 </select>
               </label>
               <label className="field">
@@ -232,38 +294,40 @@ function App() {
                 <p className="eyebrow">SEARCH RESULTS</p>
                 <h2>検索結果</h2>
               </div>
-              <span className="result-count">{visibleVideos.length} 件</span>
+              <span className="result-count">{pagination?.total.toLocaleString() ?? 0} 件</span>
             </div>
+            {loading && <div className="loading-state">検索しています…</div>}
+            {errorMessage && <div className="error-state">{errorMessage}</div>}
             <div className="result-list">
-              {visibleVideos.length ? visibleVideos.map((video) => (
-                <article className="video-card" key={video.videoId}>
-                  <button className="thumbnail-button" onClick={() => openDetail(video.videoId)} type="button" aria-label={`${video.title}の詳細を開く`}>
-                    <img src={video.thumbnail} alt="" />
+              {!loading && !errorMessage && videos.map((item) => (
+                <article className="video-card" key={item.video_id}>
+                  <button className="thumbnail-button" onClick={() => openDetail(item.video_id)} type="button" aria-label={`${item.title}の詳細を開く`}>
+                    <img src={item.thumbnail_url} alt="" />
                     <span className="thumbnail-play">▶</span>
                   </button>
                   <div className="video-card-info">
-                    <button className="video-title" onClick={() => openDetail(video.videoId)} type="button">{video.title}</button>
-                    <p className="video-channel">{video.channel}</p>
-                    <p className="video-date">{video.date}</p>
-                    <button className="matched-link" onClick={() => openDetail(video.videoId)} type="button">
-                      <strong>{video.matchedCount.toLocaleString()} コメント</strong><span>該当コメントを見る →</span>
+                    <button className="video-title" onClick={() => openDetail(item.video_id)} type="button">{item.title}</button>
+                    <p className="video-channel">{item.channel}</p>
+                    <p className="video-date">{item.date ?? '配信日不明'}</p>
+                    <button className="matched-link" onClick={() => openDetail(item.video_id)} type="button">
+                      <strong>{item.matched_count.toLocaleString()} コメント</strong><span>該当コメントを見る →</span>
                     </button>
                   </div>
                 </article>
-              )) : (
+              ))}
+              {!loading && !errorMessage && videos.length === 0 && (
                 <div className="empty-state">
                   <span className="empty-icon">⌕</span>
                   <h3>条件に一致する配信がありません</h3>
-                  <p>検索キーワードや最低コメント数を変更して、もう一度検索してください。</p>
+                  <p>検索条件を変更するか、COMMENTS_DB_PATHの設定を確認してください。</p>
                 </div>
               )}
             </div>
             <div className="pagination">
-              <button type="button" disabled={page === 1} onClick={() => setPage(1)}>前へ</button>
-              <span>{page} / 1</span>
-              <button type="button" disabled>次へ</button>
+              <button type="button" disabled={!pagination || pagination.page <= 1 || loading} onClick={() => changePage((pagination?.page ?? 1) - 1)}>前へ</button>
+              <span>{pagination?.page ?? 1} / {pagination?.total_pages ?? 1}</span>
+              <button type="button" disabled={!pagination || pagination.page >= pagination.total_pages || loading} onClick={() => changePage((pagination?.page ?? 1) + 1)}>次へ</button>
             </div>
-            {searched && <p className="data-notice">現在は画面確認用のサンプルデータを検索しています。実際の検索処理はAPI連携時に実装します。</p>}
           </section>
         </main>
       )}
