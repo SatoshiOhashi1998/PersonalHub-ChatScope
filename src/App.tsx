@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import './App.css'
 
 type Video = {
@@ -102,7 +102,7 @@ function App() {
     next.searchParams.set('video_id', videoId)
     window.history.pushState({}, '', next)
     setLocationKey((value) => value + 1)
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
   const backToSearch = () => {
@@ -114,7 +114,7 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
-  const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setPage(1)
     setSearched(true)
@@ -245,7 +245,7 @@ function App() {
                     <button className="video-title" onClick={() => openDetail(video.videoId)} type="button">{video.title}</button>
                     <p className="video-channel">{video.channel}</p>
                     <p className="video-date">{video.date}</p>
-                    <button className="matched-link" onClick={() => openDetail(video.videoId)} type="button}>
+                    <button className="matched-link" onClick={() => openDetail(video.videoId)} type="button">
                       <strong>{video.matchedCount.toLocaleString()} コメント</strong><span>該当コメントを見る →</span>
                     </button>
                   </div>
