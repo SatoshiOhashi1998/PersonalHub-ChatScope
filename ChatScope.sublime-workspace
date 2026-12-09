@@ -1,0 +1,1339 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"star",
+				"start_of_week="
+			],
+			[
+				"start",
+				"start_of_week="
+			],
+			[
+				"respon",
+				"responseData"
+			],
+			[
+				"create",
+				"create_youtube_api"
+			],
+			[
+				"export_omme",
+				"export_comments_to_md"
+			],
+			[
+				"target",
+				"target_index"
+			],
+			[
+				"getyaml",
+				"get_yaml_property_value"
+			],
+			[
+				"ad",
+				"add_tag_to_markdown"
+			],
+			[
+				"export",
+				"export_today_comments_to_md"
+			],
+			[
+				"remove",
+				"remove_nonexistent_audio_files_from_db"
+			],
+			[
+				"rename",
+				"rename_audios_and_save_metadata"
+			],
+			[
+				"delete",
+				"delete_by_id"
+			],
+			[
+				"VITE",
+				"VITE_ALL_VIDEO_DATA"
+			],
+			[
+				"video",
+				"video_id"
+			],
+			[
+				"getvideo",
+				"get_video_list_as_string"
+			],
+			[
+				"gas",
+				"GAS_URL"
+			],
+			[
+				"send",
+				"send_data"
+			],
+			[
+				"pub",
+				"published_before"
+			],
+			[
+				"natsor",
+				"natsorted"
+			],
+			[
+				"restore",
+				"restore_video_filenames_from_db"
+			],
+			[
+				"getall",
+				"get_all_video_datas"
+			],
+			[
+				"renae",
+				"rename_videos_and_save_metadata"
+			],
+			[
+				"gather",
+				"gather_all_templates(project_dir)"
+			],
+			[
+				"fetch",
+				"fetch_youtube_data"
+			],
+			[
+				"youtube",
+				"youtube.db"
+			],
+			[
+				"test",
+				"test_fetch.py"
+			],
+			[
+				"find",
+				"find_channels_by_name(partial_name, csv_path)"
+			],
+			[
+				"YOUTUBE",
+				"YouTubeDB"
+			],
+			[
+				"intera",
+				"interactive_mode()"
+			],
+			[
+				"FILTER",
+				"FILTERED_DATA_CSV"
+			],
+			[
+				"CATE",
+				"CATEGORIZE_CSV=csv"
+			],
+			[
+				"clean",
+				"clean_and_sort_main_data()"
+			],
+			[
+				"MAIN",
+				"MAIN_DATA_CSV=main-data.csv"
+			],
+			[
+				"show",
+				"show_head_of_csv(file_path, n)"
+			],
+			[
+				"main",
+				"ifmain\tif __name__ == '__main__'"
+			],
+			[
+				"fi",
+				"FILTERED_DB_FILE"
+			],
+			[
+				"comm",
+				"comment="
+			],
+			[
+				"VA",
+				"VAULT_PATH"
+			],
+			[
+				"chanen",
+				"channel_name"
+			],
+			[
+				"FILR",
+				"FILTERED_DB_FILE"
+			],
+			[
+				"channel",
+				"channel_data"
+			],
+			[
+				"channeva",
+				"channel_val="
+			],
+			[
+				"chann",
+				"channel_data"
+			],
+			[
+				"cha",
+				"channel="
+			],
+			[
+				"clea",
+				"clean_data_files()"
+			],
+			[
+				"parti",
+				"partial_name="
+			],
+			[
+				"ale",
+				"alert_path"
+			],
+			[
+				"suc",
+				"success_path"
+			],
+			[
+				"decide",
+				"decide_path"
+			],
+			[
+				"open",
+				"open_hand_ev_path"
+			],
+			[
+				"filepa",
+				"file_path"
+			],
+			[
+				"isal",
+				"is_already_renamed(filename)"
+			],
+			[
+				"base",
+				"BASE_DIR"
+			],
+			[
+				"DB",
+				"DB_URL"
+			],
+			[
+				"videodatas",
+				"video_datas"
+			],
+			[
+				"Video",
+				"VideoDatabase"
+			],
+			[
+				"run",
+				"run_use_chat_data"
+			],
+			[
+				"run_",
+				"run_use_chat_data"
+			],
+			[
+				"PUBLI",
+				"PUBLISHED_BEFORE_DATE"
+			],
+			[
+				"rungetyou",
+				"run_get_youtube_chat()"
+			],
+			[
+				"gete",
+				"getenv"
+			],
+			[
+				"getYl",
+				"getYlArchive.bat"
+			],
+			[
+				"get",
+				"get_oldest_and_latest_comment"
+			],
+			[
+				"file",
+				"file_path="
+			],
+			[
+				"save",
+				"SAVE_CHANNEL"
+			],
+			[
+				"chae",
+				"channel="
+			],
+			[
+				"JSON",
+				"JSON_DIRECTORY"
+			],
+			[
+				"down",
+				"download_live_chat(video_url)"
+			],
+			[
+				"getvideos",
+				"get_videos_from_channel"
+			],
+			[
+				"PUB",
+				"PUBLISHED_BEFORE_DATE"
+			],
+			[
+				"filtered",
+				"FILTERED_DATA"
+			],
+			[
+				"commen",
+				"comments.csv"
+			],
+			[
+				"countrows",
+				"count_rows()"
+			],
+			[
+				"CSV",
+				"CSV_FILE"
+			],
+			[
+				"fetchco",
+				"fetch_comments_with_keyword_and_save(keyword, csv_filename)"
+			],
+			[
+				"filt",
+				"filtered_df"
+			],
+			[
+				"filter",
+				"filtered_df"
+			],
+			[
+				"geturuha",
+				"getUruhaChat()"
+			],
+			[
+				"checkun",
+				"check_unwanted_characters(text)"
+			],
+			[
+				"checkunwanter",
+				"check_unwanted_characters(text)"
+			],
+			[
+				"json",
+				"json_file"
+			],
+			[
+				"j",
+				"json_file"
+			],
+			[
+				"usea",
+				"useApi()"
+			],
+			[
+				"nextpa",
+				"next_page_token"
+			],
+			[
+				"YOUTUBELI",
+				"YOUTUBE_LIVE_LIST"
+			],
+			[
+				"update",
+				"update_excel_multiple"
+			],
+			[
+				"que",
+				"query_param"
+			],
+			[
+				"getarchi",
+				"get_archived_live_streams_by_query"
+			],
+			[
+				"idparm",
+				"id_param"
+			],
+			[
+				"getby",
+				"get_archived_live_stream_by_videoid"
+			],
+			[
+				"qua",
+				"quality"
+			],
+			[
+				"savedi",
+				"save_dir"
+			],
+			[
+				"select",
+				"selectedQuality"
+			],
+			[
+				"qu",
+				"qualities"
+			],
+			[
+				"extract",
+				"extract_and_move_cursor_folders"
+			],
+			[
+				"classi",
+				"classify_and_move_file"
+			],
+			[
+				"batfile",
+				"batfile_name"
+			],
+			[
+				"batfi",
+				"batfile_path"
+			],
+			[
+				"bat",
+				"batfile_name"
+			],
+			[
+				"btfile",
+				"batfile_path"
+			],
+			[
+				"download",
+				"download_video"
+			],
+			[
+				"sendda",
+				"send_data"
+			],
+			[
+				"addo",
+				"add_video_data"
+			],
+			[
+				"getvideodt",
+				"get_video_datas"
+			],
+			[
+				"getvideodta",
+				"get_video_datas"
+			],
+			[
+				"clust",
+				"clusters"
+			],
+			[
+				"da",
+				"datetime"
+			],
+			[
+				"get_archi",
+				"get_archived_live_streams_by_query"
+			],
+			[
+				"upco",
+				"upcoming_streams_json"
+			],
+			[
+				"use",
+				"use_dir"
+			],
+			[
+				"dir",
+				"dirpath"
+			],
+			[
+				"set",
+				"setVideoTime"
+			],
+			[
+				"v",
+				"v_param"
+			],
+			[
+				"getplay",
+				"get_playlist_title"
+			],
+			[
+				"weath",
+				"weatherApiKey"
+			],
+			[
+				"wea",
+				"weatherMapApi"
+			],
+			[
+				"selected",
+				"selectedValues"
+			],
+			[
+				"make",
+				"makeThumbnail"
+			],
+			[
+				"acco",
+				"accountName"
+			],
+			[
+				"ma",
+				"makeThumbnail"
+			],
+			[
+				"turn",
+				"turn_off_monitor"
+			],
+			[
+				"getN",
+				"getNijiGtaData"
+			],
+			[
+				"email",
+				"email_ids\tabc"
+			],
+			[
+				"ema",
+				"email_ids\tabc"
+			],
+			[
+				"print",
+				"print_jobs\tabc"
+			],
+			[
+				"minute",
+				"minute=0\tabc"
+			],
+			[
+				"button",
+				"button-container\tabc"
+			],
+			[
+				"schedule",
+				"schedule_time\tabc"
+			]
+		]
+	},
+	"buffers":
+	[
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"commit ",
+				"git: commit"
+			],
+			[
+				"push ",
+				"git: push"
+			],
+			[
+				"prefer lsp ke",
+				"Preferences: LSP Key Bindings"
+			],
+			[
+				"prefer",
+				"Preferences: LSP Settings"
+			],
+			[
+				"insta ",
+				"Package Control: Install Package"
+			],
+			[
+				"install pa",
+				"Package Control: Install Package"
+			],
+			[
+				"console",
+				"Set Syntax: R Console"
+			],
+			[
+				"commit",
+				"git: commit"
+			],
+			[
+				"push",
+				"git: push"
+			],
+			[
+				"logging",
+				"GitSavvy: enable logging"
+			],
+			[
+				"com",
+				"git: commit"
+			],
+			[
+				"add git",
+				"github: add fork as remote"
+			],
+			[
+				"git add",
+				"git: remote add"
+			],
+			[
+				"git commit ",
+				"git: commit"
+			],
+			[
+				"auto ",
+				"AutoPEP8: Format Code"
+			],
+			[
+				"auto",
+				"Preferences: AutoPep8 Settings – Default"
+			],
+			[
+				"git push",
+				"git: push"
+			],
+			[
+				" commit",
+				"git: commit"
+			],
+			[
+				"git stage ",
+				"git: quick stage"
+			],
+			[
+				"git stage file",
+				"git: quick stage current file and commit"
+			],
+			[
+				"git status",
+				"git: status"
+			],
+			[
+				"list",
+				"Package Control: List Packages"
+			],
+			[
+				"install",
+				"Package Control: Install Package"
+			],
+			[
+				"remove",
+				"Package Control: Remove Package"
+			],
+			[
+				"list pa",
+				"Package Control: List Packages"
+			],
+			[
+				"instal",
+				"Package Control: Install Package"
+			],
+			[
+				"list ",
+				"Package Control: List Packages"
+			],
+			[
+				"insta",
+				"Package Control: Install Package"
+			],
+			[
+				"commit git",
+				"git: commit"
+			],
+			[
+				"git commit",
+				"Set Syntax: Git Commit"
+			],
+			[
+				"intsall",
+				"Package Control: Install Package"
+			],
+			[
+				"gitsavvy",
+				"GitSavvy: help"
+			],
+			[
+				"gitsa",
+				"GitSavvy: help"
+			],
+			[
+				"help",
+				"GitSavvy: help"
+			],
+			[
+				"git:status",
+				"git: status"
+			],
+			[
+				"gitsavv",
+				"GitSavvy: help"
+			],
+			[
+				"list pac",
+				"Package Control: List Packages"
+			],
+			[
+				"Package Control: Install Package",
+				"Package Control: Install Package"
+			],
+			[
+				"install ",
+				"Package Control: Install Package"
+			],
+			[
+				"setting pac",
+				"Preferences: Package Control Settings"
+			],
+			[
+				"gitsavvy:",
+				"GitSavvy: help"
+			],
+			[
+				"Package Control: Enable Package",
+				"Package Control: Enable Package"
+			],
+			[
+				"enabe pac",
+				"Package Control: Enable Package"
+			],
+			[
+				"Commit",
+				"git: commit"
+			],
+			[
+				"Package Control: debug",
+				"Package Control: Enable Debug Mode"
+			],
+			[
+				"Package Control: list",
+				"Package Control: List Packages"
+			],
+			[
+				"Package Control: insta",
+				"Package Control: Install Package"
+			],
+			[
+				"Package Control: ins",
+				"Package Control: Install Package"
+			],
+			[
+				"Package Control: ",
+				"Package Control: Install Package"
+			],
+			[
+				"Package Control: LSP",
+				"Package Control: List Packages"
+			],
+			[
+				"add reposi",
+				"Package Control: Add Repository"
+			],
+			[
+				"setting",
+				"Preferences: Settings"
+			],
+			[
+				"Package Control: All",
+				"Package Control: Install Package"
+			]
+		],
+		"width": 0.0
+	},
+	"console":
+	{
+		"height": 366.0,
+		"history":
+		[
+			"git status",
+			"dir",
+			"print(subprocess.check_output([\"git\", \"--version\"]).decode())",
+			"import subprocess",
+			"import subproccess",
+			"git status"
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"file_history":
+	[
+		"/D/project/Flask/PersonalHub/app/static/csv/vtubers.csv",
+		"/D/project/Flask/PersonalHub/.env.example",
+		"/D/project/Flask/PersonalHub/.gitignore",
+		"/D/project/Flask/PersonalHub/.env",
+		"/D/project/Flask/PersonalHub/app/views/my_progress_api.py",
+		"/D/project/Flask/PersonalHub/app/views/media_api.py",
+		"/D/project/Flask/PersonalHub/app/views/youtube_api_view.py",
+		"/D/project/Flask/PersonalHub/app/views/api.py",
+		"/D/project/Flask/PersonalHub/app/models.py",
+		"/D/project/React/MyProgress/vite.config.ts",
+		"/D/project/Flask/PersonalHub/.venv/src/myutils/myutils/youtube_api/fetch_youtube_data.py",
+		"/D/project/Python/myutils/myutils/youtube_api/factory.py",
+		"/D/project/Flask/PersonalHub/app/scheduler/markdown_jobs.py",
+		"/D/project/Flask/PersonalHub/app/media/media_base.py",
+		"/D/project/Flask/PersonalHub/app/views/markdown_api.py",
+		"/D/project/Flask/PersonalHub/app/views/web.py",
+		"/D/project/Flask/PersonalHub/app/views/comment_api.py",
+		"/D/project/Flask/PersonalHub/app/youtube/youtube_api.py",
+		"/D/project/Flask/PersonalHub/app/notes/export_comments.py",
+		"/D/project/Flask/PersonalHub/app/static/csv/youtube_videos.csv",
+		"/D/project/Flask/PersonalHub/tests/api_view/test_markdown_api.py",
+		"/D/project/Flask/PersonalHub/conftest.py",
+		"/D/project/Flask/PersonalHub/app/scheduler/scheduler.py",
+		"/D/project/Flask/PersonalHub/app/youtube/comment/youtube_live_comment.py",
+		"/D/project/Flask/PersonalHub/app/scheduler/others_jobs.py",
+		"/D/project/Flask/PersonalHub/app/views/calendar_api.py",
+		"/D/project/Flask/PersonalHub/app/notes/task_manager.py",
+		"/D/project/Flask/PersonalHub/tests/api_view/test_media_api.py",
+		"/D/project/Flask/PersonalHub/tests/api_view/test_youtube_api_view.py",
+		"/D/project/Flask/PersonalHub/tests/api_view/test_calendar_api.py",
+		"/D/project/Flask/PersonalHub/tests/api_view/test_clipboard_api.py",
+		"/D/project/Flask/PersonalHub/tests/api_view/test_comment_api.py",
+		"/D/project/Flask/PersonalHub/app/notes/note_manager.py",
+		"/D/project/Flask/PersonalHub/check_comments_db.py",
+		"/D/project/Flask/PersonalHub/database.py",
+		"/D/project/Flask/PersonalHub/collector.py",
+		"/D/project/Flask/PersonalHub/app/youtube/youtube_downloader.py",
+		"/D/project/Flask/PersonalHub/run.py",
+		"/D/project/Flask/PersonalHub/tests/notes/test_note_manager.py",
+		"/D/project/Flask/PersonalHub/app/templates/api_tool/index.html",
+		"/D/project/Flask/PersonalHub/app/utils/api_response.py",
+		"/D/project/Flask/PersonalHub/app/__init__.py",
+		"/D/project/Flask/PersonalHub/.venv/Lib/site-packages/charset_normalizer/utils.py",
+		"/D/project/chrome-extension/downloadVideo/popup.js",
+		"/D/project/chrome-extension/YouTubeComments/sidepanel.js",
+		"/D/project/Flask/PersonalHub/.venv/Lib/site-packages/_pytest/main.py",
+		"/D/project/Flask/PersonalHub/tests/test_youtube_api_view.py",
+		"/D/project/Flask/PersonalHub/tests/test_markdown_api.py",
+		"/D/project/Flask/PersonalHub/tests/test_comment_api.py",
+		"/D/project/Flask/PersonalHub/tests/test_clipboard_api.py",
+		"/D/project/Flask/PersonalHub/tests/test_calendar_api.py",
+		"/D/project/Flask/PersonalHub/tests/test_media_api.py",
+		"/D/project/Flask/PersonalHub/app/scheduler/__init__.py",
+		"/D/project/Flask/PersonalHub/app/views/clipboard_api.py",
+		"/D/project/Flask/PersonalHub/app/views/test_api.py",
+		"/D/project/Flask/PersonalHub/app/utils.py",
+		"/D/project/Flask/PersonalHub/README.md",
+		"/D/project/Flask/PersonalHub/tests/test_note_manager.py",
+		"/D/project/Flask/PersonalHub/logs/error.log",
+		"/D/project/Flask/PersonalHub/logs/access.log",
+		"/D/project/Flask/PersonalHub/logs/access.log.1",
+		"/D/project/Flask/PersonalHub/logs/access.log.2",
+		"/D/project/Flask/PersonalHub/app/media/media_manager.py",
+		"/D/project/Flask/PersonalHub/app/media/media_downloader.py",
+		"/D/project/Flask/PersonalHub/activate.bat",
+		"/D/project/Flask/PersonalHub/devtools/clipboard/windows.py",
+		"/D/project/Flask/PersonalHub/devtools/clipboard/__init__.py",
+		"/D/project/Flask/PersonalHub/devtools/code_copy.py",
+		"/D/project/Flask/PersonalHub/devtools/file_tree.py",
+		"/D/project/Flask/PersonalHub/logs/application.log.1",
+		"/D/project/Flask/PersonalHub/app/youtube/youtube_live.py",
+		"/D/project/Flask/PersonalHub/devtools/use_clip_board.py",
+		"/D/project/Flask/PersonalHub/logs/error.log.2",
+		"/D/project/Flask/PersonalHub/logs/error.log.1",
+		"/D/project/Flask/PersonalHub/tests/test_export_comments.py",
+		"/D/project/Flask/PersonalHub/app/scheduler.py",
+		"/D/project/Flask/PersonalHub/.venv/Lib/site-packages/pandas/io/clipboards.py",
+		"/D/project/Flask/PersonalHub/FlaskApp.sublime-project",
+		"/D/project/React/MediaPlayer/activate.bat",
+		"/D/project/React/MediaPlayer/.env",
+		"/D/project/myApp.bat",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/views/media_api.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/views/markdown_api.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/routes.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/run.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/views/api.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/mail.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/weather.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/__init__.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/conftest.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/media/media_downloader.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/youtube/youtube_live.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/devtools/use_clip_board.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/scheduler.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/views/clipboard_api.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/views/calendar_api.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_task_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/devtools/__init__.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/youtube/getYouTubeLive.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/views/web.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/modules/scheduler.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/views/comment_api.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_note_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_media_downloader.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_export_comments.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/notes/task_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/notes/note_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/notes/export_comments.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/notes/vocabulary_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/modules/export_comments.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/modules/task_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/modules/note_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/views/youtube_api_view.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/youtube/youtube_downloader.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/youtube/youtube_api.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_youtube_downloader.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/media/video_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/media/audio_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/media/media_base.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/media/media_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/media/media_paths.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/app/media/media_processor.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_video_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_media_processor.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_media_paths.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_media_api.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_media_manager.py",
+		"/C/Users/user/PycharmProjects/MyUtilProject/MyApp/FlaskApp/tests/test_audio_manager.py"
+	],
+	"find":
+	{
+		"height": 24.0
+	},
+	"find_in_files":
+	{
+		"height": 101.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"scrollbar_highlights": true,
+		"show_context": true,
+		"use_buffer2": true,
+		"use_gitignore": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 24.0
+	},
+	"input":
+	{
+		"height": 209.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.GitSavvy":
+	{
+		"height": 377.0,
+		"history":
+		[
+		]
+	},
+	"output.LSP Log Panel":
+	{
+		"height": 0.0
+	},
+	"output.SublimeLinter":
+	{
+		"height": 0.0
+	},
+	"output.autopep8":
+	{
+		"height": 267.0,
+		"history":
+		[
+		]
+	},
+	"output.diagnostics":
+	{
+		"height": 0.0
+	},
+	"output.find_results":
+	{
+		"height": 0.0
+	},
+	"output.mdpopups":
+	{
+		"height": 0.0
+	},
+	"pinned_build_system": "",
+	"project": "ChatScope.sublime-project",
+	"replace":
+	{
+		"height": 44.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"gitignore",
+				".gitignore"
+			],
+			[
+				"my",
+				"app\\views\\my_progress_api.py"
+			],
+			[
+				"media_api.",
+				"app\\views\\media_api.py"
+			],
+			[
+				"views/",
+				"app\\views\\api.py"
+			],
+			[
+				"gitigno",
+				".gitignore"
+			],
+			[
+				".env.",
+				".env.example"
+			],
+			[
+				".csv",
+				"app\\static\\csv\\vtubers.csv"
+			],
+			[
+				".env",
+				".env"
+			],
+			[
+				"fetchyoutube",
+				".venv\\src\\myutils\\myutils\\youtube_api\\fetch_youtube_data.py"
+			],
+			[
+				"media_base.py",
+				"app\\media\\media_base.py"
+			],
+			[
+				"models.py",
+				"app\\models.py"
+			],
+			[
+				"youtube_api_view",
+				"app\\views\\youtube_api_view.py"
+			],
+			[
+				"calendar_api",
+				"app\\views\\calendar_api.py"
+			],
+			[
+				"taskmanager",
+				"app\\notes\\task_manager.py"
+			],
+			[
+				"other",
+				"app\\scheduler\\others_jobs.py"
+			],
+			[
+				"scheduler",
+				"app\\scheduler\\scheduler.py"
+			],
+			[
+				"youtube_dow",
+				"app\\youtube\\youtube_downloader.py"
+			],
+			[
+				"youtube_api",
+				"app\\youtube\\youtube_api.py"
+			],
+			[
+				"app/views",
+				"app\\views\\media_api.py"
+			],
+			[
+				"view",
+				"app\\views\\web.py"
+			],
+			[
+				"note_mana",
+				"app\\notes\\note_manager.py"
+			],
+			[
+				"comment api",
+				"app\\views\\comment_api.py"
+			],
+			[
+				"markdownapi",
+				"app\\views\\markdown_api.py"
+			],
+			[
+				"utils",
+				".venv\\Lib\\site-packages\\charset_normalizer\\utils.py"
+			],
+			[
+				"test_note",
+				"tests\\notes\\test_note_manager.py"
+			],
+			[
+				"schedu",
+				"app\\scheduler\\scheduler.py"
+			],
+			[
+				"youtube_api _vi",
+				"app\\views\\youtube_api_view.py"
+			],
+			[
+				"init",
+				"app\\__init__.py"
+			],
+			[
+				"web",
+				"app\\views\\web.py"
+			],
+			[
+				"commenti",
+				"app\\views\\comment_api.py"
+			],
+			[
+				"api.py",
+				"app\\views\\api.py"
+			],
+			[
+				"main",
+				".venv\\Lib\\site-packages\\_pytest\\main.py"
+			],
+			[
+				"markdowna api",
+				"app\\views\\markdown_api.py"
+			],
+			[
+				"test_api",
+				"app\\views\\test_api.py"
+			],
+			[
+				"clipboa",
+				"app\\views\\clipboard_api.py"
+			],
+			[
+				"calendar",
+				"app\\views\\calendar_api.py"
+			],
+			[
+				"youtubeapiviw",
+				"app\\views\\youtube_api_view.py"
+			],
+			[
+				"youtubeapi",
+				"app\\youtube\\youtube_api.py"
+			],
+			[
+				"test_media",
+				"tests\\test_media_api.py"
+			],
+			[
+				"media_api",
+				"app\\views\\media_api.py"
+			],
+			[
+				"api",
+				"app\\views\\api.py"
+			],
+			[
+				"comment_api",
+				"app\\views\\comment_api.py"
+			],
+			[
+				"error",
+				"logs\\error.log"
+			],
+			[
+				"comment",
+				"app\\views\\comment_api.py"
+			],
+			[
+				"",
+				"app\\views\\test_api.py"
+			],
+			[
+				"run",
+				"run.py"
+			],
+			[
+				"__init__",
+				"app\\__init__.py"
+			],
+			[
+				"test",
+				"app\\views\\test_api.py"
+			],
+			[
+				"sched",
+				"app\\scheduler\\scheduler.py"
+			],
+			[
+				"youtube_",
+				"app\\youtube\\youtube_downloader.py"
+			],
+			[
+				"youtube",
+				"app\\views\\youtube_api_view.py"
+			],
+			[
+				"markdown",
+				"app\\views\\markdown_api.py"
+			],
+			[
+				"youtube_live",
+				"app\\youtube\\youtube_live.py"
+			],
+			[
+				"models",
+				"app\\models.py"
+			],
+			[
+				"web.py",
+				"app\\views\\web.py"
+			],
+			[
+				"clip_",
+				"app\\views\\clipboard_api.py"
+			],
+			[
+				"use",
+				"devtools\\use_clip_board.py"
+			],
+			[
+				"__init",
+				"app\\__init__.py"
+			],
+			[
+				"sche",
+				"app\\scheduler.py"
+			],
+			[
+				"clip",
+				".venv\\Lib\\site-packages\\pandas\\io\\clipboards.py"
+			],
+			[
+				"clipbo",
+				"app\\views\\clipboard_api.py"
+			],
+			[
+				"t",
+				"app\\views\\test_api.py"
+			],
+			[
+				"export",
+				"app\\notes\\export_comments.py"
+			],
+			[
+				"push ",
+				"venv\\Lib\\site-packages\\win32\\Demos\\EvtSubscribe_push.py"
+			],
+			[
+				"route",
+				"myapp\\app\\routes.py"
+			],
+			[
+				"player",
+				"C:\\Users\\user\\PycharmProjects\\MyUtilProject\\MyApp\\vtuber-music\\video_player\\videos\\templates\\videos\\player.html"
+			],
+			[
+				"base",
+				"C:\\Users\\user\\PycharmProjects\\MyUtilProject\\MyApp\\vtuber-music\\video_player\\templates\\base.html"
+			],
+			[
+				"set",
+				"C:\\Users\\user\\PycharmProjects\\MyUtilProject\\MyApp\\vtuber-music\\vtuber_music\\vtuber_music\\settings.py"
+			],
+			[
+				"sett",
+				"C:\\Users\\user\\PycharmProjects\\MyUtilProject\\MyApp\\vtuber-music\\vtuber_music\\vtuber_music\\settings.py"
+			],
+			[
+				"acc url",
+				"C:\\Users\\user\\PycharmProjects\\MyUtilProject\\MyApp\\vtuber-music\\vtuber_music\\accounts\\urls.py"
+			],
+			[
+				"urls",
+				"C:\\Users\\user\\PycharmProjects\\MyUtilProject\\MyApp\\vtuber-music\\vtuber_music\\accounts\\urls.py"
+			]
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 500.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 380.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+		"lsp_show_inlay_hints": false
+	},
+	"show_minimap": true,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": false,
+	"side_bar_width": 150.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}
