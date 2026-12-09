@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import Select from 'react-select'
 import './App.css'
 
 type Video = {
@@ -42,6 +43,8 @@ function App() {
   const [keywordMode, setKeywordMode] = useState(initialParams.get('keyword_mode') ?? 'and')
   const [channel, setChannel] = useState(initialParams.get('channel') ?? '')
   const [excludedChannel, setExcludedChannel] = useState(initialParams.get('exclude_channel') ?? '')
+  const [channelOptions, setChannelOptions] = useState<{ value: string; label: string }[]>([])
+  const [channelsLoading, setChannelsLoading] = useState(true)
   const [titleKeyword, setTitleKeyword] = useState(initialParams.get('title') ?? '')
   const [searchMode, setSearchMode] = useState(initialParams.get('period') ?? '3months')
   const [sortOrder, setSortOrder] = useState(initialParams.get('sort') ?? 'date_desc')
@@ -54,6 +57,25 @@ function App() {
   const [errorMessage, setErrorMessage] = useState('')
   const lastSearchCacheKey = useRef<string | null>(null)
   const searchPaginationRef = useRef<Pagination | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const loadChannels = async () => {
+      try {
+        const response = await fetch(apiUrl('/api/chatscope/channels', new URLSearchParams()), { signal: controller.signal })
+        const payload = await response.json()
+        if (!response.ok) throw new Error(payload.error ?? 'チャンネル一覧を取得できませんでした。')
+        setChannelOptions((payload.data.items as string[]).map((name) => ({ value: name, label: name })))
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        console.error('Failed to load ChatScope channels:', error)
+      } finally {
+        if (!controller.signal.aborted) setChannelsLoading(false)
+      }
+    }
+    void loadChannels()
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     const onPopState = () => setLocationKey((value) => value + 1)
@@ -268,14 +290,20 @@ function App() {
                   <option value="or">OR検索</option>
                 </select>
               </label>
-              <label className="field">
+              <div className="field">
                 <span>チャンネル名</span>
-                <input value={channel} onChange={(event) => setChannel(event.target.value)} placeholder="チャンネル名の一部" />
-              </label>
-              <label className="field">
+                <Select className="chatscope-select" classNamePrefix="chatscope-select" options={channelOptions}
+                  value={channelOptions.find((option) => option.value === channel) ?? (channel ? { value: channel, label: channel } : null)}
+                  onChange={(option) => setChannel(option?.value ?? '')} isClearable isSearchable isLoading={channelsLoading}
+                  placeholder="チャンネル名を入力して検索..." noOptionsMessage={() => '該当するチャンネルがありません'} />
+              </div>
+              <div className="field">
                 <span>対象外チャンネル名</span>
-                <input value={excludedChannel} onChange={(event) => setExcludedChannel(event.target.value)} placeholder="除外するチャンネル名" />
-              </label>
+                <Select className="chatscope-select" classNamePrefix="chatscope-select" options={channelOptions}
+                  value={channelOptions.find((option) => option.value === excludedChannel) ?? (excludedChannel ? { value: excludedChannel, label: excludedChannel } : null)}
+                  onChange={(option) => setExcludedChannel(option?.value ?? '')} isClearable isSearchable isLoading={channelsLoading}
+                  placeholder="除外するチャンネルを検索..." noOptionsMessage={() => '該当するチャンネルがありません'} />
+              </div>
               <label className="field">
                 <span>検索期間</span>
                 <select value={searchMode} onChange={(event) => setSearchMode(event.target.value)}>
