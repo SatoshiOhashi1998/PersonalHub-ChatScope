@@ -419,7 +419,7 @@ function App() {
             <section className="collection-card">
               <p className="eyebrow">HISTORICAL</p>
               <h2>過去データを取得</h2>
-              <p>YouTube DBからチャンネルを1つ選択し、指定期間の過去配信を調べてライブチャットを取得します。</p>
+              <p>YouTube DBでタグ「VTuber」が設定されているチャンネルから1つ選択し、指定期間の過去配信を調べてライブチャットを取得します。</p>
               <label className="field collection-channel-field">
                 <span>対象チャンネル</span>
                 <Select
