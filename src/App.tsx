@@ -113,7 +113,8 @@ function App() {
       setHistoricalChannelsLoading(true)
       setHistoricalChannelsError('')
       try {
-        const response = await fetch(apiUrl('/api/youtube/cache/channels', new URLSearchParams()), {
+        const channelParams = new URLSearchParams({ tag: 'VTuber' })
+        const response = await fetch(apiUrl('/api/youtube/cache/channels', channelParams), {
           signal: controller.signal,
         })
         const payload = await response.json()
@@ -317,6 +318,14 @@ function App() {
     navigate(next)
   }
 
+  const historicalChannelOptions = useMemo(
+    () => historicalChannels.map((item) => ({
+      value: item.channel_id,
+      label: `${item.channel_title} (${item.channel_id})`,
+    })),
+    [historicalChannels],
+  )
+
   const mediaPlayerUrl = video?.video_id
     ? `http://localhost:5000/react/MediaPlayer/watch?v=${encodeURIComponent(video.video_id)}&type=youtube`
     : ''
@@ -413,17 +422,19 @@ function App() {
               <p>YouTube DBからチャンネルを1つ選択し、指定期間の過去配信を調べてライブチャットを取得します。</p>
               <label className="field collection-channel-field">
                 <span>対象チャンネル</span>
-                <select value={historicalChannelId} onChange={(event) => setHistoricalChannelId(event.target.value)}
-                  disabled={historicalChannelsLoading || historicalChannels.length === 0}>
-                  <option value="">
-                    {historicalChannelsLoading ? '読み込み中…' : 'チャンネルを選択してください'}
-                  </option>
-                  {historicalChannels.map((item) => (
-                    <option key={item.channel_id} value={item.channel_id}>
-                      {item.channel_title} ({item.channel_id})
-                    </option>
-                  ))}
-                </select>
+                <Select
+                  className="chatscope-select"
+                  classNamePrefix="chatscope-select"
+                  options={historicalChannelOptions}
+                  value={historicalChannelOptions.find((option) => option.value === historicalChannelId) ?? null}
+                  onChange={(option) => setHistoricalChannelId(option?.value ?? '')}
+                  isClearable
+                  isSearchable
+                  isLoading={historicalChannelsLoading}
+                  isDisabled={historicalChannelsLoading || historicalChannels.length === 0}
+                  placeholder="チャンネル名・IDで検索..."
+                  noOptionsMessage={() => '該当するチャンネルがありません'}
+                />
               </label>
               {historicalChannelsError && <div className="error-state">{historicalChannelsError}</div>}
               <div className="collection-date-fields">
