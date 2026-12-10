@@ -30,6 +30,7 @@ type CollectionStatus = {
   status: 'idle' | 'running' | 'succeeded' | 'failed'
   running: boolean
   command: 'current' | 'historical' | null
+  channel_id?: string | null
   started_at: string | null
   finished_at: string | null
   exit_code: number | null
@@ -39,6 +40,12 @@ type CollectionStatus = {
 // ChatScope is served below /react/ChatScope/, but its API belongs to
 // the PersonalHub Flask server at the host's port 5000.
 const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:5000`
+
+type YouTubeChannel = {
+  channel_id: string
+  channel_title: string
+  tags: string[]
+}
 
 const apiUrl = (path: string, params: URLSearchParams) => {
   const url = new URL(path, API_BASE_URL)
@@ -68,6 +75,10 @@ function App() {
   const [collectionStatus, setCollectionStatus] = useState<CollectionStatus | null>(null)
   const [collectionError, setCollectionError] = useState('')
   const [collectionStarting, setCollectionStarting] = useState(false)
+  const [historicalChannels, setHistoricalChannels] = useState<YouTubeChannel[]>([])
+  const [historicalChannelsLoading, setHistoricalChannelsLoading] = useState(false)
+  const [historicalChannelsError, setHistoricalChannelsError] = useState('')
+  const [historicalChannelId, setHistoricalChannelId] = useState('')
   const [historicalStartDate, setHistoricalStartDate] = useState('2018-01-01')
   const [historicalEndDate, setHistoricalEndDate] = useState(() => {
     const today = new Date()
@@ -93,6 +104,35 @@ function App() {
       }
     }
     void loadChannels()
+    return () => controller.abort()
+  }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const loadHistoricalChannels = async () => {
+      setHistoricalChannelsLoading(true)
+      setHistoricalChannelsError('')
+      try {
+        const response = await fetch(apiUrl('/api/youtube/cache/channels', new URLSearchParams()), {
+          signal: controller.signal,
+        })
+        const payload = await response.json()
+        if (!response.ok) throw new Error(payload.error ?? 'YouTube DBのチャンネル一覧を取得できませんでした。')
+        const items = payload.data as YouTubeChannel[]
+        setHistoricalChannels(items)
+        setHistoricalChannelId((current) =>
+          current && items.some((item) => item.channel_id === current)
+            ? current
+            : items[0]?.channel_id ?? '',
+        )
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        setHistoricalChannelsError(error instanceof Error ? error.message : 'チャンネル一覧を取得できませんでした。')
+      } finally {
+        if (!controller.signal.aborted) setHistoricalChannelsLoading(false)
+      }
+    }
+    void loadHistoricalChannels()
     return () => controller.abort()
   }, [])
 
@@ -240,7 +280,7 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(command === 'current'
           ? { command }
-          : { command, start_date: historicalStartDate, end_date: historicalEndDate }),
+          : { command, channel_id: historicalChannelId, start_date: historicalStartDate, end_date: historicalEndDate }),
       })
       const payload = await response.json()
       if (!response.ok) throw new Error(payload.error ?? 'Collectorを起動できませんでした。')
@@ -361,7 +401,7 @@ function App() {
             <section className="collection-card">
               <p className="eyebrow">CURRENT</p>
               <h2>最新データを取得</h2>
-              <p>登録済みの全チャンネルを対象に、最新動画の同期とライブチャットの取得を実行します。</p>
+              <p>YouTube DBでタグ「ぶいすぽ」が設定されているチャンネルを対象に、最新動画の同期とライブチャットの取得を実行します。</p>
               <button className="search-button collection-run-button" type="button"
                 disabled={Boolean(collectionStatus?.running) || collectionStarting}
                 onClick={() => void startCollection('current')}>
@@ -372,7 +412,22 @@ function App() {
             <section className="collection-card">
               <p className="eyebrow">HISTORICAL</p>
               <h2>過去データを取得</h2>
-              <p>登録済みの全チャンネルを対象に、指定期間の過去配信を調べてライブチャットを取得します。</p>
+              <p>YouTube DBからチャンネルを1つ選択し、指定期間の過去配信を調べてライブチャットを取得します。</p>
+              <label className="field collection-channel-field">
+                <span>対象チャンネル</span>
+                <select value={historicalChannelId} onChange={(event) => setHistoricalChannelId(event.target.value)}
+                  disabled={historicalChannelsLoading || historicalChannels.length === 0}>
+                  <option value="">
+                    {historicalChannelsLoading ? '読み込み中…' : 'チャンネルを選択してください'}
+                  </option>
+                  {historicalChannels.map((item) => (
+                    <option key={item.channel_id} value={item.channel_id}>
+                      {item.channel_title} ({item.channel_id})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {historicalChannelsError && <div className="error-state">{historicalChannelsError}</div>}
               <div className="collection-date-fields">
                 <label className="field">
                   <span>開始日</span>
@@ -386,11 +441,11 @@ function App() {
                 </label>
               </div>
               <button className="search-button collection-run-button" type="button"
-                disabled={Boolean(collectionStatus?.running) || collectionStarting || !historicalStartDate || !historicalEndDate || historicalStartDate > historicalEndDate}
+                disabled={Boolean(collectionStatus?.running) || collectionStarting || !historicalChannelId || !historicalStartDate || !historicalEndDate || historicalStartDate > historicalEndDate}
                 onClick={() => void startCollection('historical')}>
                 {collectionStarting ? '起動しています…' : 'Historicalを実行'}
               </button>
-              <p className="collection-note">初期期間は main.py の既定値（2018-01-01〜昨日）に合わせています。</p>
+              <p className="collection-note">選択したチャンネルのみが取得対象です。初期期間は2018-01-01〜昨日です。</p>
             </section>
           </div>
 
@@ -408,6 +463,7 @@ function App() {
             </div>
             {collectionStatus?.command && <p className="collection-meta">
               実行コマンド: <strong>python main.py {collectionStatus.command}</strong>
+              {collectionStatus.channel_id ? <span> · チャンネルID: {collectionStatus.channel_id}</span> : null}
               {collectionStatus.started_at ? <span> · 開始: {new Date(collectionStatus.started_at).toLocaleString()}</span> : null}
               {collectionStatus.exit_code !== null ? <span> · 終了コード: {collectionStatus.exit_code}</span> : null}
             </p>}
