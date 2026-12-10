@@ -121,9 +121,7 @@ function App() {
         const items = payload.data as YouTubeChannel[]
         setHistoricalChannels(items)
         setHistoricalChannelId((current) =>
-          current && items.some((item) => item.channel_id === current)
-            ? current
-            : items[0]?.channel_id ?? '',
+          current && items.some((item) => item.channel_id === current) ? current : '',
         )
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return
