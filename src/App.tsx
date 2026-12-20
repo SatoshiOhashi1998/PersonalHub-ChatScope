@@ -215,30 +215,38 @@ function App() {
   }, [params, locationKey, isDetail, detailVideoId, isCollection])
 
   useEffect(() => {
-    if (!isCollection) return
+    if (!isCollection || (collectionStatus !== null && !collectionStatus.running)) return
 
     let active = true
+    let timer: number | undefined
     const loadStatus = async () => {
       try {
         const response = await fetch(apiUrl('/api/chatscope/collection/status', new URLSearchParams()))
         const payload = await response.json()
         if (!response.ok) throw new Error(payload.error ?? '実行状態を取得できませんでした。')
+        const status = payload.data as CollectionStatus
         if (active) {
-          setCollectionStatus(payload.data as CollectionStatus)
+          setCollectionStatus(status)
           setCollectionError('')
+          if (status.running) {
+            timer = window.setTimeout(loadStatus, 2000)
+          }
         }
       } catch (error) {
-        if (active) setCollectionError(error instanceof Error ? error.message : '実行状態を取得できませんでした。')
+        if (active) {
+          setCollectionError(error instanceof Error ? error.message : '実行状態を取得できませんでした。')
+          // 通信エラー時は状態を確認できるまで、少し間隔を空けて再試行する。
+          timer = window.setTimeout(loadStatus, 5000)
+        }
       }
     }
 
     void loadStatus()
-    const timer = window.setInterval(loadStatus, 2000)
     return () => {
       active = false
-      window.clearInterval(timer)
+      if (timer !== undefined) window.clearTimeout(timer)
     }
-  }, [isCollection])
+  }, [isCollection, collectionStatus?.running])
 
   const buildSearchParams = (nextPage = 1) => {
     const next = new URLSearchParams()
